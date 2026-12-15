@@ -1,3 +1,5 @@
+[🚀 Abrir o RefCycle online](https://refcycle.streamlit.app)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25245300.svg)](https://doi.org/10.5281/zenodo.25245300)
 
 # RefCycle — simulação e comparação de refrigerantes
