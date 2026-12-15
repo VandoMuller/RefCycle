@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the version archived on Zenodo."
+type: software
+title: "RefCycle: Simulação e comparação do ciclo de refrigeração"
+authors:
+  - family-names: Muller
+    given-names: Evandro
+version: 1.0.0
+doi: 10.5281/zenodo.25245301
+date-released: "2026-12-15"
+url: "https://github.com/VandoMuller/RefCycle"
+license: MIT
