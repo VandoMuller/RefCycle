@@ -620,7 +620,7 @@ with tab_sobol:
             st.caption(
                 f"Base GWP {gwp_basis} · RefCycle {sobol_metadata['model_version']} · "
                 f"gerado em {sobol_metadata['generated_at_utc']} · "
-                f"Python {sobol_metadata['python_version']} / SALib {sobol_metadata['packages']['SALib']}. "
+                f"Python {sobol_metadata['runtime']['python_version']} / SALib {sobol_metadata['runtime']['packages']['SALib']}. "
                 "COP não depende de GWP e tem índices iguais nas duas bases."
             )
         else:
@@ -755,4 +755,3 @@ de temperatura de misturas, segurança (inflamabilidade) nem custo do equipament
 
 Os CSVs experimentais são transcrições atribuídas às publicações acima; a licença MIT cobre o código do RefCycle, não substitui as condições de reutilização dos dados dos artigos.
 """)
-
