@@ -1,0 +1,143 @@
+{
+  "metadata_schema_version": 1,
+  "model_version": "1.0.0",
+  "generated_at_utc": "2026-12-15T15:13:09Z",
+  "scenario": {
+    "heat_sink_temperature_c": 45.0,
+    "fluids": [
+      "R22",
+      "R134a",
+      "R410A",
+      "R32",
+      "R290",
+      "R1234yf",
+      "R744"
+    ],
+    "base_cycle_parameters": {
+      "t_evap_c": 7.0,
+      "superheat_k": 5.0,
+      "subcooling_k": 5.0,
+      "eta_is": 0.65,
+      "eta_motor": 0.85,
+      "loss_model": "pa",
+      "dp_evap_pa": 25000.0,
+      "dp_cond_pa": 40000.0,
+      "dtsat_suction_k": 1.0,
+      "dtsat_discharge_k": 1.0,
+      "r744_p_min_pa": 7500000.0,
+      "r744_p_max_pa": 18000000.0
+    },
+    "base_environment_parameters": {
+      "capacity_w": 1000.0,
+      "hours_per_year": 1000.0,
+      "lifetime_years": 10.0,
+      "annual_leakage": 0.1,
+      "charge_kg": 1.0,
+      "grid_kgco2_per_kwh": 0.0461
+    },
+    "gwp_variants": {
+      "AR4": {
+        "R22": 1810,
+        "R134a": 1430,
+        "R410A": 2088,
+        "R32": 675,
+        "R290": 3.3,
+        "R1234yf": 4,
+        "R744": 1
+      },
+      "AR6": {
+        "R22": 1960,
+        "R134a": 1530,
+        "R410A": 2256,
+        "R32": 771,
+        "R290": 0.02,
+        "R1234yf": 0.501,
+        "R744": 1
+      }
+    }
+  },
+  "method": {
+    "sampler": "SALib.sample.sobol.sample",
+    "analyzer": "SALib.analyze.sobol.analyze",
+    "base_sample_sizes_N": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "seed": 42,
+    "scramble": true,
+    "num_parameters_D": 8,
+    "simulations_per_N_per_fluid": "N * (D + 2); calc_second_order=False",
+    "calc_second_order": false,
+    "bootstrap_resamples": 100,
+    "confidence_level": 0.95,
+    "indices": [
+      "S1",
+      "ST"
+    ],
+    "r744_initial_pressure_grid_points": 21,
+    "parameter_bounds": {
+      "eta_is": {
+        "min": 0.6,
+        "max": 0.8,
+        "unit": "adimensional"
+      },
+      "eta_motor": {
+        "min": 0.75,
+        "max": 0.95,
+        "unit": "adimensional"
+      },
+      "superheat_k": {
+        "min": 3.0,
+        "max": 7.0,
+        "unit": "K"
+      },
+      "subcooling_k": {
+        "min": 3.0,
+        "max": 7.0,
+        "unit": "K"
+      },
+      "dp_evap_pa": {
+        "min": 0.0,
+        "max": 50000.0,
+        "unit": "Pa"
+      },
+      "dp_cond_pa": {
+        "min": 0.0,
+        "max": 80000.0,
+        "unit": "Pa"
+      },
+      "annual_leakage": {
+        "min": 0.02,
+        "max": 0.2,
+        "unit": "fração da carga/ano"
+      },
+      "grid_kgco2_per_kwh": {
+        "min": 0.03,
+        "max": 0.6,
+        "unit": "kg CO2/kWh"
+      }
+    }
+  },
+  "runtime": {
+    "python_version": "3.14.11",
+    "packages": {
+      "CoolProp": "8.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "SALib": "1.6.0"
+    }
+  },
+  "source_sha256": {
+    "version.py": "10dc2e824494e94be68580aa8ab9bf6f502bf3545cba1a29f68177a27ce8388c",
+    "refcycle.py": "fba794457e14030b722560c7147e96e39b60f213b65980932b3a23aa87d50dcc",
+    "sensitivity.py": "ef1833f58cddd19457a170ed784aee901b58d9ef9890245dab3619a15cc0bdeb",
+    "gerar_sobol_convergencia.py": "5ce4ae38eeb289f0e8c6b76524dbdeb2b8c9485729dba7ea9e1124102bdb933e",
+    "requirements.txt": "4a0a413dcc33d41ac0a2420081d08bfe41273c3f69d6906513def2c949fbfb3e"
+  },
+  "results_file": "sobol_convergence_45C.csv",
+  "results_sha256": "de54730298979395846149e8bdb246776647ed5e5f5fa9bcd88fa233d0fbed78",
+  "results_rows": 896
+}

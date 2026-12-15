@@ -1,0 +1,7 @@
+CoolProp==8.1.0
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+SALib==1.6.0
+matplotlib==3.11.2
+streamlit==1.68.0
