@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25245300.svg)](https://doi.org/10.5281/zenodo.25245300)
+
 # RefCycle — simulação e comparação de refrigerantes
 
 Aplicativo Streamlit e modelo Python para ciclos simples de compressão de vapor. O projeto compara sete refrigerantes, calcula COP, consumo, capacidade volumétrica e TEWI, e inclui análise de sensibilidade Sobol e robustez do ranking.
